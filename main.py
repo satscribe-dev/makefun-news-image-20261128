@@ -429,9 +429,9 @@ def draw_stories(cv, x, y, w, h, stories):
             tag = tag + " - " + s["date"]
         col = REGION_COLORS.get(s["region"], GREY)
         cv.rect(bx, by, 4, ch - 6, col)
-        cv.text(bx + 8, by, tag, col, 1)
+        cv.text(bx + 8, by, tag, col, 2)
         lines = cv.wrap(s["headline"], cw - 8, 3)
-        yy = by + 9
+        yy = by + 16
         for ln in lines[:2]:
             cv.text(bx + 8, yy, ln, INK, 3)
             yy += 21
