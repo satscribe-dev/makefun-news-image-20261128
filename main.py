@@ -400,22 +400,22 @@ def draw_figures(cv, x, y, w, figures):
 
 def draw_timeline(cv, x, y, w, items):
     section_title(cv, x, y, "AS THE DAY UNFOLDED", w)
-    cv.hline(x, y + 46, w, NAVY, 3)
+    cv.hline(x, y + 40, w, NAVY, 3)
     n = len(items)
     for i, it in enumerate(items):
         cx = x + int((i + 0.5) * w / n)
-        cv.disc(cx, y + 46, 6, RED)
-        cv.ring(cx, y + 46, 6, WHITE)
-        cv.text(cx - cv.text_w(it["when"], 1) // 2, y + 28, it["when"], RED, 1)
+        cv.disc(cx, y + 40, 6, RED)
+        cv.ring(cx, y + 40, 6, WHITE)
+        cv.text(cx - cv.text_w(it["when"], 1) // 2, y + 26, it["when"], RED, 1)
         lines = cv.wrap(it["text"], w // n - 12, 1)
-        yy = y + 58
+        yy = y + 50
         for ln in lines[:2]:
             cv.text(cx - cv.text_w(ln, 1) // 2, yy, ln, INK, 1)
             yy += 9
 
 
 def draw_stories(cv, x, y, w, h, stories):
-    cols = 3
+    cols = 4
     rows = (len(stories) + cols - 1) // cols
     cw = (w - (cols - 1) * 12) // cols
     ch = h // rows
@@ -429,12 +429,12 @@ def draw_stories(cv, x, y, w, h, stories):
             tag = tag + " - " + s["date"]
         col = REGION_COLORS.get(s["region"], GREY)
         cv.rect(bx, by, 4, ch - 6, col)
-        cv.text(bx + 10, by, tag, col, 1)
-        lines = cv.wrap(s["headline"], cw - 10, 2)
+        cv.text(bx + 8, by, tag, col, 1)
+        lines = cv.wrap(s["headline"], cw - 8, 3)
         yy = by + 9
         for ln in lines[:2]:
-            cv.text(bx + 10, yy, ln, INK, 2)
-            yy += 14
+            cv.text(bx + 8, yy, ln, INK, 3)
+            yy += 21
         cv.hline(bx, by + ch - 1, cw, (220, 214, 196), 1)
 
 
@@ -447,8 +447,8 @@ def render(data):
     draw_lead(cv, lead)
     # Map row: map left, figures right.
     section_title(cv, 16, 252, "THE WORLD AT A GLANCE - 28 NOV 2026", 640)
-    draw_map(cv, 16, 278, 640, 168, stories)
-    cv.text(16, 450, "DOTS MARK ALL %d STORIES - RED NUMBERS ARE THE LEAD SIX"
+    draw_map(cv, 16, 278, 640, 150, stories)
+    cv.text(16, 432, "DOTS MARK ALL %d STORIES - RED NUMBERS ARE THE LEAD SIX"
             % len(stories), GREY, 1)
     draw_figures(cv, 672, 252, 336, data["figures"])
     cv.text(672, 348, "SOURCES: AP / REUTERS / UN / OFFICIAL", GREY, 1)
@@ -460,8 +460,8 @@ def render(data):
     cv.text(672, 438, "ON 28 NOV.", INK, 1)
     cv.text(672, 458, "NO BRENT PRICE SHOWN: SOURCES", RED, 1)
     cv.text(672, 472, "DISAGREED ON IT.", RED, 1)
-    draw_timeline(cv, 16, 470, 992, data["timeline"])
-    draw_stories(cv, 16, 552, 992, 456, rest)
+    draw_timeline(cv, 16, 458, 992, data["timeline"])
+    draw_stories(cv, 16, 522, 992, 486, rest)
     cv.hline(16, 1012, 992, NAVY, 2)
     cv.text(16, 1016, "THE WORLD IN ONE DAY - SATURDAY 28 NOVEMBER 2026",
             GREY, 1)
