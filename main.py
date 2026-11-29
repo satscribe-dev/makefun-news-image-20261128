@@ -385,10 +385,15 @@ def draw_figures(cv, x, y, w, figures):
         cv.rect(bx, y + 28, bw, 4, RED)
         big = f["big"]
         bs = 2 if cv.text_w(big, 2) <= bw - 12 else 1
-        cv.text(bx + 8, y + 40, big, NAVY, bs)
+        cv.text(bx + 8, y + 36, big, NAVY, bs)
         small = cv.wrap(f["small"], bw - 12, 1)
-        yy = y + 40 + (14 if bs == 2 else 10) + 4
-        for ln in small[:2]:
+        yy = y + 36 + (14 if bs == 2 else 10) + 4
+        # 4 lines: the old [:2] cap silently dropped words — incl. the
+        # attribution word "CLAIMS" in figure 2 ("DRONES RUSSIA CLAIMS
+        # DOWNED" wraps to 4 lines at 64px; [:3] still drops "DOWNED").
+        # Small text starts 4px higher (see below) so line 4 stays
+        # inside the 62px box (ends y+88, box bottom y+90).
+        for ln in small[:4]:
             cv.text(bx + 8, yy, ln, INK, 1)
             yy += 9
 
